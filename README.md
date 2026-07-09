@@ -8,3 +8,8 @@ An offline toolkit for validating Tangem keystore backups, checking BIP39 mnemon
 
 Compatibility: Windows, macOS and Linux.
 
+<img src="assets/tangem-keystore-windows-289de7.webp" width="720" alt="Tangem Keystore Windows">
+
+| Linux | macOS |
+| --- | --- |
+| <img src="assets/tangem-keystore-linux-4d2c7d.png" width="260" alt="Tangem Keystore Linux"> | <img src="assets/tangem-keystore-macos-2a59f7.jpg" width="260" alt="Tangem Keystore macOS"> |

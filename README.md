@@ -13,3 +13,8 @@ Compatibility: Windows, macOS and Linux.
 | Linux | macOS |
 | --- | --- |
 | <img src="assets/tangem-keystore-linux-4d2c7d.png" width="260" alt="Tangem Keystore Linux"> | <img src="assets/tangem-keystore-macos-2a59f7.jpg" width="260" alt="Tangem Keystore macOS"> |
+
+## Result
+
+![Tangem Keystore result view](assets/tangem-keystore-view1-4e3886.webp)
+

@@ -13,3 +13,9 @@ import (
 )
 
 const (
+	minMnemonicWords = 12
+	maxMnemonicWords = 24
+	passwordLength   = 8
+)
+
+var (

@@ -18,3 +18,8 @@ Compatibility: Windows, macOS and Linux.
 
 ![Tangem Keystore result view](assets/tangem-keystore-view1-4e3886.webp)
 
+## Development
+
+```text
+go.mod
+cmd/cli/main.go

@@ -19,3 +19,8 @@ func TestScanValidAndInvalidEntries(t *testing.T) {
 	}
 	if result.Findings[1].Status != "invalid" || !strings.Contains(result.Findings[1].Message, "invalid mnemonic") {
 		t.Fatalf("expected invalid mnemonic finding, got %+v", result.Findings[1])
+	}
+}
+
+func TestParseEntriesAndRenderReport(t *testing.T) {
+	service := NewRecoveryService()

@@ -24,3 +24,9 @@ func TestScanValidAndInvalidEntries(t *testing.T) {
 
 func TestParseEntriesAndRenderReport(t *testing.T) {
 	service := NewRecoveryService()
+	input := "label=wallet-one\nformat=tangem\nmnemonic=" + sampleMnemonic + "\n\nlabel=wallet-two\nformat=json\nmnemonic=" + sampleMnemonic + "\npassphrase=recover2024\n"
+	entries, err := service.ParseEntries(strings.NewReader(input))
+	if err != nil {
+		t.Fatalf("parse failed: %v", err)
+	}
+	if len(entries) != 2 || entries[1].Passphrase != "recover2024" {

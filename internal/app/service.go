@@ -19,3 +19,8 @@ const (
 )
 
 var (
+	errInvalidEntry      = errors.New("invalid keystore entry")
+	errInvalidMnemonic   = errors.New("invalid mnemonic format")
+	errInvalidPassword   = errors.New("invalid recovery password")
+	errNoEntries         = errors.New("no keystore entries found")
+	errUnsupportedFormat = errors.New("unsupported keystore format")

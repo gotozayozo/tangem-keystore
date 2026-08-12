@@ -30,3 +30,8 @@ func TestParseEntriesAndRenderReport(t *testing.T) {
 		t.Fatalf("parse failed: %v", err)
 	}
 	if len(entries) != 2 || entries[1].Passphrase != "recover2024" {
+		t.Fatalf("unexpected entries: %+v", entries)
+	}
+	var out strings.Builder
+	if err := NewReportRenderer(&out).Render(service.Scan(entries)); err != nil {
+		t.Fatalf("render failed: %v", err)

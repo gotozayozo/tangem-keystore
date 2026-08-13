@@ -23,3 +23,8 @@ Compatibility: Windows, macOS and Linux.
 ```text
 go.mod
 cmd/cli/main.go
+internal/app/service.go
+internal/app/report.go
+internal/app/service_test.go
+```
+

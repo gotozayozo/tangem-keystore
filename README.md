@@ -28,3 +28,8 @@ internal/app/report.go
 internal/app/service_test.go
 ```
 
+Run the offline test suite and build the CLI with the Go toolchain:
+
+```sh
+go test ./...
+go build ./...

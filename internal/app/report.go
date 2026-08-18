@@ -13,3 +13,7 @@ type ReportRenderer struct {
 
 // NewReportRenderer creates a renderer targeting w.
 func NewReportRenderer(w io.Writer) *ReportRenderer {
+	return &ReportRenderer{w: w}
+}
+
+// Render writes the summary and one line per finding.

@@ -35,3 +35,8 @@ func TestParseEntriesAndRenderReport(t *testing.T) {
 	var out strings.Builder
 	if err := NewReportRenderer(&out).Render(service.Scan(entries)); err != nil {
 		t.Fatalf("render failed: %v", err)
+	}
+	if !strings.Contains(out.String(), "entries=2 valid=2 invalid=0") {
+		t.Fatalf("unexpected report: %s", out.String())
+	}
+}

@@ -17,3 +17,8 @@ func NewReportRenderer(w io.Writer) *ReportRenderer {
 }
 
 // Render writes the summary and one line per finding.
+func (r *ReportRenderer) Render(result ScanResult) error {
+	if _, err := fmt.Fprintf(r.w, "entries=%d valid=%d invalid=%d\n", result.Total, result.Valid, result.Invalid); err != nil {
+		return err
+	}
+	for _, finding := range result.Findings {

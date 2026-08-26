@@ -24,3 +24,8 @@ var (
 	errInvalidPassword   = errors.New("invalid recovery password")
 	errNoEntries         = errors.New("no keystore entries found")
 	errUnsupportedFormat = errors.New("unsupported keystore format")
+)
+
+// Entry represents one wallet backup or keystore record.
+type Entry struct {
+	Label      string

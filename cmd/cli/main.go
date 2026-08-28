@@ -19,3 +19,8 @@ func run(args []string) error {
 	if len(args) == 0 {
 		return fmt.Errorf("usage: tangem-keystore <scan|validate> [flags]")
 	}
+	service := app.NewRecoveryService()
+	switch args[0] {
+	case "scan":
+		return runScan(service, args[1:])
+	case "validate":

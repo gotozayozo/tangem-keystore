@@ -24,3 +24,9 @@ func run(args []string) error {
 	case "scan":
 		return runScan(service, args[1:])
 	case "validate":
+		return runValidate(service, args[1:])
+	default:
+		return fmt.Errorf("unknown subcommand %q", args[0])
+	}
+}
+

@@ -29,3 +29,8 @@ var (
 // Entry represents one wallet backup or keystore record.
 type Entry struct {
 	Label      string
+	Format     string
+	Mnemonic   string
+	Passphrase string
+	Ciphertext string
+}

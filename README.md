@@ -33,3 +33,8 @@ Run the offline test suite and build the CLI with the Go toolchain:
 ```sh
 go test ./...
 go build ./...
+```
+
+The scanner accepts `.ks` backup files containing `label`, `format`, `mnemonic`, optional `passphrase` and optional `ciphertext` fields. Use `tangem-keystore scan --dir <folder>` for batch validation and `tangem-keystore validate --mnemonic "<phrase>"` for single-phrase checks.
+
+<details>

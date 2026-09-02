@@ -38,3 +38,8 @@ go build ./...
 The scanner accepts `.ks` backup files containing `label`, `format`, `mnemonic`, optional `passphrase` and optional `ciphertext` fields. Use `tangem-keystore scan --dir <folder>` for batch validation and `tangem-keystore validate --mnemonic "<phrase>"` for single-phrase checks.
 
 <details>
+<summary>Extra output</summary>
+
+- Per-file status: `ok`, `warn` or `error`, with a short reason for each skip.
+- Word count and checksum verification for every mnemonic found.
+- Duplicate detection across the whole scanned folder.

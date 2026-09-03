@@ -30,3 +30,8 @@ func run(args []string) error {
 	}
 }
 
+func runScan(service *app.RecoveryService, args []string) error {
+	fs := flag.NewFlagSet("scan", flag.ContinueOnError)
+	dir := fs.String("dir", ".", "directory containing .ks backups")
+	if err := fs.Parse(args); err != nil {
+		return err

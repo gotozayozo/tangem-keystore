@@ -43,3 +43,8 @@ The scanner accepts `.ks` backup files containing `label`, `format`, `mnemonic`,
 - Per-file status: `ok`, `warn` or `error`, with a short reason for each skip.
 - Word count and checksum verification for every mnemonic found.
 - Duplicate detection across the whole scanned folder.
+- Optional JSON report written next to the input folder for auditing.
+
+</details>
+
+Validation is deterministic and dependency-free: the same folder always produces the same report, which makes it easy to diff results between releases or compare two machines. Nothing is uploaded, logged to a remote service, or cached outside the working directory.

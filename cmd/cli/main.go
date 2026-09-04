@@ -35,3 +35,8 @@ func runScan(service *app.RecoveryService, args []string) error {
 	dir := fs.String("dir", ".", "directory containing .ks backups")
 	if err := fs.Parse(args); err != nil {
 		return err
+	}
+	result, err := service.ScanDirectory(*dir)
+	if err != nil {
+		return err
+	}

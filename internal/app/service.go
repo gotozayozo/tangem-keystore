@@ -34,3 +34,8 @@ type Entry struct {
 	Passphrase string
 	Ciphertext string
 }
+
+// Finding captures the outcome of validating a single entry.
+type Finding struct {
+	Label   string
+	Format  string

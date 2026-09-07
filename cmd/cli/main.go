@@ -40,3 +40,8 @@ func runScan(service *app.RecoveryService, args []string) error {
 	if err != nil {
 		return err
 	}
+	return app.NewReportRenderer(os.Stdout).Render(result)
+}
+
+func runValidate(service *app.RecoveryService, args []string) error {
+	fs := flag.NewFlagSet("validate", flag.ContinueOnError)

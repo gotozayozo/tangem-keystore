@@ -39,3 +39,8 @@ type Entry struct {
 type Finding struct {
 	Label   string
 	Format  string
+	Status  string
+	Message string
+}
+
+// ScanResult aggregates findings for a batch of entries.

@@ -45,3 +45,8 @@ func runScan(service *app.RecoveryService, args []string) error {
 
 func runValidate(service *app.RecoveryService, args []string) error {
 	fs := flag.NewFlagSet("validate", flag.ContinueOnError)
+	mnemonic := fs.String("mnemonic", "", "space separated mnemonic phrase")
+	passphrase := fs.String("passphrase", "", "optional recovery passphrase")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}

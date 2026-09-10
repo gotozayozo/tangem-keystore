@@ -22,3 +22,8 @@ func (r *ReportRenderer) Render(result ScanResult) error {
 		return err
 	}
 	for _, finding := range result.Findings {
+		line := fmt.Sprintf("%-6s %-8s %s", finding.Status, finding.Format, finding.Label)
+		if finding.Message != "" {
+			line += ": " + finding.Message
+		}
+		if _, err := fmt.Fprintln(r.w, strings.TrimRight(line, " ")); err != nil {

@@ -44,3 +44,8 @@ type Finding struct {
 }
 
 // ScanResult aggregates findings for a batch of entries.
+type ScanResult struct {
+	Total    int
+	Valid    int
+	Invalid  int
+	Findings []Finding

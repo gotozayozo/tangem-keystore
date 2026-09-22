@@ -27,3 +27,8 @@ func (r *ReportRenderer) Render(result ScanResult) error {
 			line += ": " + finding.Message
 		}
 		if _, err := fmt.Fprintln(r.w, strings.TrimRight(line, " ")); err != nil {
+			return err
+		}
+	}
+	return nil
+}

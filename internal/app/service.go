@@ -60,3 +60,8 @@ type RecoveryService struct {
 func NewRecoveryService() *RecoveryService {
 	return &RecoveryService{formats: map[string]bool{
 		"tangem": true,
+		"bip39":  true,
+		"json":   true,
+	}}
+}
+

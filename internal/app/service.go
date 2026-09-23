@@ -49,3 +49,8 @@ type ScanResult struct {
 	Valid    int
 	Invalid  int
 	Findings []Finding
+}
+
+// RecoveryService validates BIP39-style mnemonics and keystore backups offline.
+type RecoveryService struct {
+	formats map[string]bool

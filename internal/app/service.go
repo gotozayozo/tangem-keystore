@@ -54,3 +54,9 @@ type ScanResult struct {
 // RecoveryService validates BIP39-style mnemonics and keystore backups offline.
 type RecoveryService struct {
 	formats map[string]bool
+}
+
+// NewRecoveryService creates a service accepting the supported keystore formats.
+func NewRecoveryService() *RecoveryService {
+	return &RecoveryService{formats: map[string]bool{
+		"tangem": true,

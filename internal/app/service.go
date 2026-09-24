@@ -65,3 +65,8 @@ func NewRecoveryService() *RecoveryService {
 	}}
 }
 
+// ValidateMnemonic checks word count, allowed characters and duplicate spacing.
+func (s *RecoveryService) ValidateMnemonic(mnemonic string) error {
+	fields := strings.Fields(strings.ToLower(strings.TrimSpace(mnemonic)))
+	if len(fields) < minMnemonicWords || len(fields) > maxMnemonicWords || len(fields)%3 != 0 {
+		return fmt.Errorf("%w: expected 12, 15, 18, 21 or 24 words", errInvalidMnemonic)

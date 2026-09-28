@@ -50,3 +50,9 @@ func runValidate(service *app.RecoveryService, args []string) error {
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
+	if err := service.ValidateMnemonic(*mnemonic); err != nil {
+		return err
+	}
+	if *passphrase != "" {
+		if err := service.ValidatePassword(*passphrase); err != nil {
+			return err

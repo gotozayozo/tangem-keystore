@@ -75,3 +75,8 @@ func (s *RecoveryService) ValidateMnemonic(mnemonic string) error {
 		if !isAlphaWord(word) {
 			return fmt.Errorf("%w: word %q contains unsupported characters", errInvalidMnemonic, word)
 		}
+	}
+	return nil
+}
+
+// ValidatePassword checks the recovery password policy used by Tangem backups.

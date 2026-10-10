@@ -80,3 +80,8 @@ func (s *RecoveryService) ValidateMnemonic(mnemonic string) error {
 }
 
 // ValidatePassword checks the recovery password policy used by Tangem backups.
+func (s *RecoveryService) ValidatePassword(value string) error {
+	if len(value) < passwordLength {
+		return fmt.Errorf("%w: minimum length is %d", errInvalidPassword, passwordLength)
+	}
+	hasLetter := false

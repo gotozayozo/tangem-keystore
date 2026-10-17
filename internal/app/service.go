@@ -95,3 +95,9 @@ func (s *RecoveryService) ValidatePassword(value string) error {
 		}
 	}
 	if !hasLetter || !hasDigit {
+		return fmt.Errorf("%w: must contain letters and digits", errInvalidPassword)
+	}
+	return nil
+}
+
+// ValidateEntry performs format, mnemonic and password checks for one entry.

@@ -90,3 +90,8 @@ func (s *RecoveryService) ValidatePassword(value string) error {
 		if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' {
 			hasLetter = true
 		}
+		if r >= '0' && r <= '9' {
+			hasDigit = true
+		}
+	}
+	if !hasLetter || !hasDigit {

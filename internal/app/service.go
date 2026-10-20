@@ -101,3 +101,8 @@ func (s *RecoveryService) ValidatePassword(value string) error {
 }
 
 // ValidateEntry performs format, mnemonic and password checks for one entry.
+func (s *RecoveryService) ValidateEntry(entry Entry) error {
+	if strings.TrimSpace(entry.Label) == "" {
+		return fmt.Errorf("%w: missing label", errInvalidEntry)
+	}
+	format := strings.ToLower(strings.TrimSpace(entry.Format))

@@ -106,3 +106,8 @@ func (s *RecoveryService) ValidateEntry(entry Entry) error {
 		return fmt.Errorf("%w: missing label", errInvalidEntry)
 	}
 	format := strings.ToLower(strings.TrimSpace(entry.Format))
+	if !s.formats[format] {
+		return fmt.Errorf("%w: %s", errUnsupportedFormat, format)
+	}
+	if err := s.ValidateMnemonic(entry.Mnemonic); err != nil {
+		return err

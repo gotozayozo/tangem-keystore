@@ -111,3 +111,8 @@ func (s *RecoveryService) ValidateEntry(entry Entry) error {
 	}
 	if err := s.ValidateMnemonic(entry.Mnemonic); err != nil {
 		return err
+	}
+	if strings.TrimSpace(entry.Passphrase) != "" {
+		if err := s.ValidatePassword(entry.Passphrase); err != nil {
+			return err
+		}

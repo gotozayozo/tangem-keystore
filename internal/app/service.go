@@ -116,3 +116,8 @@ func (s *RecoveryService) ValidateEntry(entry Entry) error {
 		if err := s.ValidatePassword(entry.Passphrase); err != nil {
 			return err
 		}
+	}
+	if entry.Ciphertext != "" {
+		if _, err := hex.DecodeString(strings.TrimSpace(entry.Ciphertext)); err != nil {
+			return fmt.Errorf("%w: ciphertext must be hex encoded", errInvalidEntry)
+		}

@@ -121,3 +121,8 @@ func (s *RecoveryService) ValidateEntry(entry Entry) error {
 		if _, err := hex.DecodeString(strings.TrimSpace(entry.Ciphertext)); err != nil {
 			return fmt.Errorf("%w: ciphertext must be hex encoded", errInvalidEntry)
 		}
+	}
+	return nil
+}
+
+// Scan validates a batch of entries and returns a deterministic summary.

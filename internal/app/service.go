@@ -131,3 +131,8 @@ func (s *RecoveryService) Scan(entries []Entry) ScanResult {
 	for _, entry := range entries {
 		finding := Finding{Label: entry.Label, Format: entry.Format, Status: "valid"}
 		if err := s.ValidateEntry(entry); err != nil {
+			finding.Status = "invalid"
+			finding.Message = err.Error()
+			result.Invalid++
+		} else {
+			result.Valid++

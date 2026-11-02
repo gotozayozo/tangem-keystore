@@ -126,3 +126,8 @@ func (s *RecoveryService) ValidateEntry(entry Entry) error {
 }
 
 // Scan validates a batch of entries and returns a deterministic summary.
+func (s *RecoveryService) Scan(entries []Entry) ScanResult {
+	result := ScanResult{Total: len(entries)}
+	for _, entry := range entries {
+		finding := Finding{Label: entry.Label, Format: entry.Format, Status: "valid"}
+		if err := s.ValidateEntry(entry); err != nil {

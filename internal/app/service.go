@@ -136,3 +136,9 @@ func (s *RecoveryService) Scan(entries []Entry) ScanResult {
 			result.Invalid++
 		} else {
 			result.Valid++
+		}
+		result.Findings = append(result.Findings, finding)
+	}
+	return result
+}
+

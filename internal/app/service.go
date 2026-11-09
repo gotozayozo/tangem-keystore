@@ -142,3 +142,8 @@ func (s *RecoveryService) Scan(entries []Entry) ScanResult {
 	return result
 }
 
+// LoadEntries reads a simple key=value keystore backup file.
+func (s *RecoveryService) LoadEntries(path string) ([]Entry, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, err

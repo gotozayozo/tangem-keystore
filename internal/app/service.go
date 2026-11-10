@@ -147,3 +147,8 @@ func (s *RecoveryService) LoadEntries(path string) ([]Entry, error) {
 	file, err := os.Open(path)
 	if err != nil {
 		return nil, err
+	}
+	defer file.Close()
+	return s.ParseEntries(file)
+}
+

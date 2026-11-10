@@ -152,3 +152,8 @@ func (s *RecoveryService) LoadEntries(path string) ([]Entry, error) {
 	return s.ParseEntries(file)
 }
 
+// ParseEntries parses key=value blocks separated by blank lines.
+func (s *RecoveryService) ParseEntries(r io.Reader) ([]Entry, error) {
+	scanner := bufio.NewScanner(r)
+	var entries []Entry
+	var current Entry

@@ -157,3 +157,8 @@ func (s *RecoveryService) ParseEntries(r io.Reader) ([]Entry, error) {
 	scanner := bufio.NewScanner(r)
 	var entries []Entry
 	var current Entry
+	flush := func() error {
+		if current == (Entry{}) {
+			return nil
+		}
+		if strings.TrimSpace(current.Label) == "" {

@@ -172,3 +172,8 @@ func (s *RecoveryService) ParseEntries(r io.Reader) ([]Entry, error) {
 		line := strings.TrimSpace(scanner.Text())
 		if line == "" || strings.HasPrefix(line, "#") {
 			if err := flush(); err != nil {
+				return nil, err
+			}
+			continue
+		}
+		key, value, ok := strings.Cut(line, "=")

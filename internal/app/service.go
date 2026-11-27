@@ -167,3 +167,8 @@ func (s *RecoveryService) ParseEntries(r io.Reader) ([]Entry, error) {
 		entries = append(entries, current)
 		current = Entry{}
 		return nil
+	}
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		if line == "" || strings.HasPrefix(line, "#") {
+			if err := flush(); err != nil {

@@ -162,3 +162,8 @@ func (s *RecoveryService) ParseEntries(r io.Reader) ([]Entry, error) {
 			return nil
 		}
 		if strings.TrimSpace(current.Label) == "" {
+			return fmt.Errorf("%w: block without label", errInvalidEntry)
+		}
+		entries = append(entries, current)
+		current = Entry{}
+		return nil

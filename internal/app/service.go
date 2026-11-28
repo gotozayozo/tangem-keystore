@@ -177,3 +177,9 @@ func (s *RecoveryService) ParseEntries(r io.Reader) ([]Entry, error) {
 			continue
 		}
 		key, value, ok := strings.Cut(line, "=")
+		if !ok {
+			return nil, fmt.Errorf("%w: malformed line %q", errInvalidEntry, line)
+		}
+		switch strings.ToLower(strings.TrimSpace(key)) {
+		case "label":
+			current.Label = strings.TrimSpace(value)

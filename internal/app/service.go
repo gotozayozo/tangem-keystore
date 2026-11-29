@@ -183,3 +183,8 @@ func (s *RecoveryService) ParseEntries(r io.Reader) ([]Entry, error) {
 		switch strings.ToLower(strings.TrimSpace(key)) {
 		case "label":
 			current.Label = strings.TrimSpace(value)
+		case "format":
+			current.Format = strings.TrimSpace(value)
+		case "mnemonic":
+			current.Mnemonic = strings.TrimSpace(value)
+		case "passphrase":

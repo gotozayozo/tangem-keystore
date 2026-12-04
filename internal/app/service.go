@@ -188,3 +188,8 @@ func (s *RecoveryService) ParseEntries(r io.Reader) ([]Entry, error) {
 		case "mnemonic":
 			current.Mnemonic = strings.TrimSpace(value)
 		case "passphrase":
+			current.Passphrase = strings.TrimSpace(value)
+		case "ciphertext":
+			current.Ciphertext = strings.TrimSpace(value)
+		default:
+			return nil, fmt.Errorf("%w: unknown key %q", errInvalidEntry, key)

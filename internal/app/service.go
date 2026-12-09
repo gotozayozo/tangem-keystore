@@ -193,3 +193,8 @@ func (s *RecoveryService) ParseEntries(r io.Reader) ([]Entry, error) {
 			current.Ciphertext = strings.TrimSpace(value)
 		default:
 			return nil, fmt.Errorf("%w: unknown key %q", errInvalidEntry, key)
+		}
+	}
+	if err := scanner.Err(); err != nil {
+		return nil, err
+	}

@@ -198,3 +198,8 @@ func (s *RecoveryService) ParseEntries(r io.Reader) ([]Entry, error) {
 	if err := scanner.Err(); err != nil {
 		return nil, err
 	}
+	if err := flush(); err != nil {
+		return nil, err
+	}
+	if len(entries) == 0 {
+		return nil, errNoEntries

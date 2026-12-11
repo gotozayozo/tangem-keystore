@@ -203,3 +203,8 @@ func (s *RecoveryService) ParseEntries(r io.Reader) ([]Entry, error) {
 	}
 	if len(entries) == 0 {
 		return nil, errNoEntries
+	}
+	return entries, nil
+}
+
+// ScanDirectory scans every .ks file in a directory in sorted order.

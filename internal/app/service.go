@@ -213,3 +213,8 @@ func (s *RecoveryService) ScanDirectory(dir string) (ScanResult, error) {
 	if err != nil {
 		return ScanResult{}, err
 	}
+	sort.Strings(matches)
+	if len(matches) == 0 {
+		return ScanResult{}, errNoEntries
+	}
+	var all []Entry

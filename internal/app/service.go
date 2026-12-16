@@ -218,3 +218,9 @@ func (s *RecoveryService) ScanDirectory(dir string) (ScanResult, error) {
 		return ScanResult{}, errNoEntries
 	}
 	var all []Entry
+	for _, path := range matches {
+		entries, err := s.LoadEntries(path)
+		if err != nil {
+			return ScanResult{}, fmt.Errorf("%s: %w", filepath.Base(path), err)
+		}
+		all = append(all, entries...)

@@ -224,3 +224,8 @@ func (s *RecoveryService) ScanDirectory(dir string) (ScanResult, error) {
 			return ScanResult{}, fmt.Errorf("%s: %w", filepath.Base(path), err)
 		}
 		all = append(all, entries...)
+	}
+	return s.Scan(all), nil
+}
+
+func isAlphaWord(word string) bool {

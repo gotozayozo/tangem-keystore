@@ -229,3 +229,8 @@ func (s *RecoveryService) ScanDirectory(dir string) (ScanResult, error) {
 }
 
 func isAlphaWord(word string) bool {
+	if word == "" {
+		return false
+	}
+	for _, r := range word {
+		if !(r >= 'a' && r <= 'z') {

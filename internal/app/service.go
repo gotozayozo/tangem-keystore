@@ -234,3 +234,8 @@ func isAlphaWord(word string) bool {
 	}
 	for _, r := range word {
 		if !(r >= 'a' && r <= 'z') {
+			return false
+		}
+	}
+	return true
+}
